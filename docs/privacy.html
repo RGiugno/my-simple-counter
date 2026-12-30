@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — My Simple Counter</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #0d5bd9;
+      --accent-soft: #eef4ff;
+      --highlight: #ff9f0a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f17;
+        --surface: #131a26;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #243044;
+        --accent: #4d96ff;
+        --accent-soft: #17243a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .badge-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #3399ff 0%, #0d3da6 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(13, 61, 166, 0.25);
+      flex-shrink: 0;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+      line-height: 1.25;
+    }
+    .subtitle {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .summary-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 28px;
+    }
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 1.2rem;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 16px;
+    }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="index.html">
+        <span class="badge-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#FFFFFF" opacity="0.9">
+              <rect x="278" y="272" width="84" height="480" rx="42"/>
+              <rect x="406" y="272" width="84" height="480" rx="42"/>
+              <rect x="534" y="272" width="84" height="480" rx="42"/>
+              <rect x="662" y="272" width="84" height="480" rx="42"/>
+            </g>
+            <rect x="162" y="470" width="700" height="84" rx="42" fill="#FF9F0A" transform="rotate(-27 512 512)"/>
+          </svg>
+        </span>
+        <div>
+          <strong>My Simple Counter</strong>
+        </div>
+      </a>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="btn-en" onclick="setLang('en')">English</button>
+        <button type="button" id="btn-it" onclick="setLang('it')">Italiano</button>
+      </div>
+    </header>
+
+    <main class="card">
+      <!-- ENGLISH -->
+      <article id="content-en">
+        <h1>Privacy Policy</h1>
+        <p class="subtitle">Last updated: December 30, 2026 &middot; Developer: Riccardo Giugno</p>
+
+        <div class="summary-box">
+          <strong>In short:</strong> My Simple Counter does not collect, store on external servers, sell, or share any personal data. All counters and step history remain strictly on your device.
+        </div>
+
+        <h2>1. Data Collection</h2>
+        <p>
+          My Simple Counter is designed to work completely offline. The app does not require an account, does not collect personal information, does not use analytics or crash-reporting SDKs, and does not display advertising or track you across apps and websites.
+        </p>
+
+        <h2>2. Local Storage</h2>
+        <p>
+          The counters you create (title, optional description, type, values, and step history) are stored locally on your device using Apple’s SwiftData framework. Cloud synchronization is disabled, and your data never leaves your device.
+        </p>
+
+        <h2>3. Third-Party Services</h2>
+        <p>
+          My Simple Counter does not integrate any third-party libraries, advertising networks, or external APIs.
+        </p>
+
+        <h2>4. Your Control Over Data</h2>
+        <ul>
+          <li>You can edit or delete any counter and its step history directly within the app at any time.</li>
+          <li>Uninstalling the app from your device permanently removes all locally stored app data.</li>
+        </ul>
+
+        <h2>5. Children’s Privacy</h2>
+        <p>
+          Because My Simple Counter does not collect any personal data, it does not knowingly collect information from children under 13 (or the equivalent minimum age in your jurisdiction).
+        </p>
+
+        <h2>6. Changes to This Policy</h2>
+        <p>
+          If future updates introduce features that affect how data is handled (such as optional iCloud sync), this Privacy Policy will be updated prior to release.
+        </p>
+
+        <h2>7. Contact</h2>
+        <p>
+          If you have any questions about this Privacy Policy, you can contact the developer at:
+          <a href="mailto:r.giugno.support@icloud.com">r.giugno.support@icloud.com</a>
+        </p>
+      </article>
+
+      <!-- ITALIANO -->
+      <article id="content-it" class="hidden" lang="it">
+        <h1>Informativa sulla Privacy</h1>
+        <p class="subtitle">Ultimo aggiornamento: 30 dicembre 2026 &middot; Sviluppatore: Riccardo Giugno</p>
+
+        <div class="summary-box">
+          <strong>In breve:</strong> My Simple Counter non raccoglie, non invia a server esterni, non vende e non condivide alcun dato personale. Tutti i contatori e la cronologia degli step restano esclusivamente sul tuo dispositivo.
+        </div>
+
+        <h2>1. Raccolta dei dati</h2>
+        <p>
+          My Simple Counter è progettata per funzionare completamente offline. L’app non richiede registrazione o account, non raccoglie informazioni personali, non utilizza SDK di analisi o tracciamento e non mostra pubblicità.
+        </p>
+
+        <h2>2. Archiviazione locale</h2>
+        <p>
+          I contatori che crei (titolo, eventuale descrizione, tipo, valori e cronologia degli step) vengono salvati esclusivamente in locale sul tuo dispositivo tramite il framework SwiftData di Apple. La sincronizzazione cloud è disattivata e i tuoi dati non lasciano mai il dispositivo.
+        </p>
+
+        <h2>3. Servizi di terze parti</h2>
+        <p>
+          My Simple Counter non integra librerie di terze parti, reti pubblicitarie o servizi esterni.
+        </p>
+
+        <h2>4. Controllo sui tuoi dati</h2>
+        <ul>
+          <li>Puoi modificare o eliminare qualsiasi contatore e la relativa cronologia degli step in qualsiasi momento direttamente dall’app.</li>
+          <li>La disinstallazione dell’app dal dispositivo rimuove definitivamente tutti i dati salvati in locale.</li>
+        </ul>
+
+        <h2>5. Privacy dei minori</h2>
+        <p>
+          Poiché My Simple Counter non raccoglie alcun dato personale, non raccoglie intenzionalmente informazioni da minori.
+        </p>
+
+        <h2>6. Modifiche a questa informativa</h2>
+        <p>
+          Qualora futuri aggiornamenti dovessero introdurre funzionalità che modificano la gestione dei dati (come un’eventuale sincronizzazione iCloud opzionale), questa informativa verrà aggiornata prima della pubblicazione.
+        </p>
+
+        <h2>7. Contatti</h2>
+        <p>
+          Per qualsiasi domanda su questa Informativa sulla Privacy puoi contattare lo sviluppatore all’indirizzo:
+          <a href="mailto:r.giugno.support@icloud.com">r.giugno.support@icloud.com</a>
+        </p>
+      </article>
+    </main>
+
+    <footer>
+      <a href="index.html" id="footer-link">Support &amp; App Info</a> &middot; &copy; 2026 Riccardo Giugno
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      var isIt = lang === 'it';
+      document.getElementById('content-en').classList.toggle('hidden', isIt);
+      document.getElementById('content-it').classList.toggle('hidden', !isIt);
+      document.getElementById('btn-en').classList.toggle('active', !isIt);
+      document.getElementById('btn-it').classList.toggle('active', isIt);
+      document.getElementById('footer-link').textContent = isIt ? 'Supporto e informazioni' : 'Support & App Info';
+      document.documentElement.lang = isIt ? 'it' : 'en';
+    }
+    (function () {
+      var pref = (navigator.language || 'en').toLowerCase();
+      setLang(pref.startsWith('it') ? 'it' : 'en');
+    })();
+  </script>
+</body>
+</html>
