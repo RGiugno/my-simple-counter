@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Simple Counter — Support</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #0d5bd9;
+      --accent-soft: #eef4ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f17;
+        --surface: #131a26;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #243044;
+        --accent: #4d96ff;
+        --accent-soft: #17243a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .badge-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #3399ff 0%, #0d3da6 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(13, 61, 166, 0.28);
+      flex-shrink: 0;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      line-height: 1.25;
+    }
+    .tagline {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+    }
+    details {
+      border-top: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    details:last-of-type {
+      border-bottom: 1px solid var(--border);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    details p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+    a { color: var(--accent); }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="badge-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#FFFFFF" opacity="0.9">
+              <rect x="278" y="272" width="84" height="480" rx="42"/>
+              <rect x="406" y="272" width="84" height="480" rx="42"/>
+              <rect x="534" y="272" width="84" height="480" rx="42"/>
+              <rect x="662" y="272" width="84" height="480" rx="42"/>
+            </g>
+            <rect x="162" y="470" width="700" height="84" rx="42" fill="#FF9F0A" transform="rotate(-27 512 512)"/>
+          </svg>
+        </span>
+        <div>
+          <h1>My Simple Counter</h1>
+          <p class="tagline" id="tagline">Simple, offline tally &amp; countdown tracker for iPhone</p>
+        </div>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="btn-en" onclick="setLang('en')">English</button>
+        <button type="button" id="btn-it" onclick="setLang('it')">Italiano</button>
+      </div>
+    </header>
+
+    <!-- ENGLISH -->
+    <div id="content-en">
+      <section class="card">
+        <h2>About the App</h2>
+        <p>
+          My Simple Counter lets you track anything on your iPhone with ascending counters (count up from 0) and descending counters (count down from a custom initial value to 0). Every change is recorded in a timestamped step history, with confirmation prompts before resetting, stepping backward, or deleting a counter.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Frequently Asked Questions</h2>
+        <details>
+          <summary>What is the difference between Ascending and Descending counters?</summary>
+          <p>
+            An Ascending counter starts at 0 and increases by 1 with each tap. A Descending counter starts from an initial value you choose (at least 1) and counts down by 1 toward 0, showing your remaining count alongside the initial value.
+          </p>
+        </details>
+        <details>
+          <summary>Can I undo a tap or reset a counter?</summary>
+          <p>
+            Yes. In the counter detail view, the bottom bar includes a step-backward button and a reset button. Both ask for confirmation before changing the value, and every action is saved in the step history.
+          </p>
+        </details>
+        <details>
+          <summary>Where is my data stored?</summary>
+          <p>
+            All counters and step history are stored strictly on your device. No account is required, and no data is sent to external servers.
+          </p>
+        </details>
+        <details>
+          <summary>How can I sort my counters?</summary>
+          <p>
+            Tap the sort button in the top-right corner of the main list to sort by Title, Creation Date, or Modification Date in ascending or descending order.
+          </p>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>Contact Support</h2>
+        <p>
+          Need help, found a bug, or want to share feedback? Write to:
+          <a href="mailto:SUPPORT_EMAIL_PLACEHOLDER">SUPPORT_EMAIL_PLACEHOLDER</a>
+        </p>
+      </section>
+    </div>
+
+    <!-- ITALIANO -->
+    <div id="content-it" class="hidden" lang="it">
+      <section class="card">
+        <h2>Informazioni sull’app</h2>
+        <p>
+          My Simple Counter ti permette di tenere traccia di qualsiasi conteggio su iPhone con contatori ascendenti (che partono da 0 e aumentano) e contatori discendenti (che partono da un valore iniziale personalizzato fino a 0). Ogni operazione viene salvata nella cronologia degli step con data e ora, con finestre di conferma prima di tornare indietro, ripristinare o eliminare un contatore.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Domande frequenti</h2>
+        <details>
+          <summary>Qual è la differenza tra contatore Ascendente e Discendente?</summary>
+          <p>
+            Un contatore Ascendente parte da 0 e aumenta di 1 a ogni tocco. Un contatore Discendente parte da un valore iniziale scelto da te (minimo 1) e scala di 1 fino a 0, mostrando sia il valore attuale che il valore iniziale di riferimento.
+          </p>
+        </details>
+        <details>
+          <summary>Posso tornare indietro o ripristinare un contatore?</summary>
+          <p>
+            Sì. Nella schermata di dettaglio del contatore, la barra inferiore include i pulsanti per tornare indietro di uno step e per ripristinare il valore iniziale. Entrambi richiedono una conferma e ogni operazione viene registrata nella cronologia.
+          </p>
+        </details>
+        <details>
+          <summary>Dove vengono salvati i miei dati?</summary>
+          <p>
+            Tutti i contatori e la cronologia degli step sono salvati esclusivamente in locale sul tuo dispositivo. Non serve alcun account e nessun dato viene inviato a server esterni.
+          </p>
+        </details>
+        <details>
+          <summary>Come posso ordinare i contatori?</summary>
+          <p>
+            Tocca il pulsante di ordinamento in alto a destra nella schermata principale per ordinare per Titolo, Data di creazione o Data di modifica, in ordine crescente o decrescente.
+          </p>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>Contatta il supporto</h2>
+        <p>
+          Hai bisogno di aiuto, vuoi segnalare un problema o inviare un suggerimento? Scrivi a:
+          <a href="mailto:<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Simple Counter — Support</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #0d5bd9;
+      --accent-soft: #eef4ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f17;
+        --surface: #131a26;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #243044;
+        --accent: #4d96ff;
+        --accent-soft: #17243a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .badge-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #3399ff 0%, #0d3da6 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(13, 61, 166, 0.28);
+      flex-shrink: 0;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      line-height: 1.25;
+    }
+    .tagline {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+    }
+    details {
+      border-top: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    details:last-of-type {
+      border-bottom: 1px solid var(--border);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    details p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+    a { color: var(--accent); }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="badge-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#FFFFFF" opacity="0.9">
+              <rect x="278" y="272" width="84" height="480" rx="42"/>
+              <rect x="406" y="272" width="84" height="480" rx="42"/>
+              <rect x="534" y="272" width="84" height="480" rx="42"/>
+              <rect x="662" y="272" width="84" height="480" rx="42"/>
+            </g>
+            <rect x="162" y="470" width="700" height="84" rx="42" fill="#FF9F0A" transform="rotate(-27 512 512)"/>
+          </svg>
+        </span>
+        <div>
+          <h1>My Simple Counter</h1>
+          <p class="tagline" id="tagline">Simple, offline tally &amp; countdown tracker for iPhone</p>
+        </div>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="btn-en" onclick="setLang('en')">English</button>
+        <button type="button" id="btn-it" onclick="setLang('it')">Italiano</button>
+      </div>
+    </header>
+
+    <!-- ENGLISH -->
+    <div id="content-en">
+      <section class="card">
+        <h2>About the App</h2>
+        <p>
+          My Simple Counter lets you track anything on your iPhone with ascending counters (count up from 0) and descending counters (count down from a custom initial value to 0). Every change is recorded in a timestamped step history, with confirmation prompts before resetting, stepping backward, or deleting a counter.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Frequently Asked Questions</h2>
+        <details>
+          <summary>What is the difference between Ascending and Descending counters?</summary>
+          <p>
+            An Ascending counter starts at 0 and increases by 1 with each tap. A Descending counter starts from an initial value you choose (at least 1) and counts down by 1 toward 0, showing your remaining count alongside the initial value.
+          </p>
+        </details>
+        <details>
+          <summary>Can I undo a tap or reset a counter?</summary>
+          <p>
+            Yes. In the counter detail view, the bottom bar includes a step-backward button and a reset button. Both ask for confirmation before changing the value, and every action is saved in the step history.
+          </p>
+        </details>
+        <details>
+          <summary>Where is my data stored?</summary>
+          <p>
+            All counters and step history are stored strictly on your device. No account is required, and no data is sent to external servers.
+          </p>
+        </details>
+        <details>
+          <summary>How can I sort my counters?</summary>
+          <p>
+            Tap the sort button in the top-right corner of the main list to sort by Title, Creation Date, or Modification Date in ascending or descending order.
+          </p>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>Contact Support</h2>
+        <p>
+          Need help, found a bug, or want to share feedback? Write to:
+          <a href="mailto:SUPPORT_EMAIL_PLACEHOLDER">SUPPORT_EMAIL_PLACEHOLDER</a>
+        </p>
+      </section>
+    </div>
+
+    <!-- ITALIANO -->
+    <div id="content-it" class="hidden" lang="it">
+      <section class="card">
+        <h2>Informazioni sull’app</h2>
+        <p>
+          My Simple Counter ti permette di tenere traccia di qualsiasi conteggio su iPhone con contatori ascendenti (che partono da 0 e aumentano) e contatori discendenti (che partono da un valore iniziale personalizzato fino a 0). Ogni operazione viene salvata nella cronologia degli step con data e ora, con finestre di conferma prima di tornare indietro, ripristinare o eliminare un contatore.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Domande frequenti</h2>
+        <details>
+          <summary>Qual è la differenza tra contatore Ascendente e Discendente?</summary>
+          <p>
+            Un contatore Ascendente parte da 0 e aumenta di 1 a ogni tocco. Un contatore Discendente parte da un valore iniziale scelto da te (minimo 1) e scala di 1 fino a 0, mostrando sia il valore attuale che il valore iniziale di riferimento.
+          </p>
+        </details>
+        <details>
+          <summary>Posso tornare indietro o ripristinare un contatore?</summary>
+          <p>
+            Sì. Nella schermata di dettaglio del contatore, la barra inferiore include i pulsanti per tornare indietro di uno step e per ripristinare il valore iniziale. Entrambi richiedono una conferma e ogni operazione viene registrata nella cronologia.
+          </p>
+        </details>
+        <details>
+          <summary>Dove vengono salvati i miei dati?</summary>
+          <p>
+            Tutti i contatori e la cronologia degli step sono salvati esclusivamente in locale sul tuo dispositivo. Non serve alcun account e nessun dato viene inviato a server esterni.
+          </p>
+        </details>
+        <details>
+          <summary>Come posso ordinare i contatori?</summary>
+          <p>
+            Tocca il pulsante di ordinamento in alto a destra nella schermata principale per ordinare per Titolo, Data di creazione o Data di modifica, in ordine crescente o decrescente.
+          </p>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>Contatta il supporto</h2>
+        <p>
+          Hai bisogno di aiuto, vuoi segnalare un problema o inviare un suggerimento? Scrivi a:
+          <a href="mailto:SUPPORT_EMAIL_PLACEHOLDER"><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Simple Counter — Support</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #0d5bd9;
+      --accent-soft: #eef4ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f17;
+        --surface: #131a26;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #243044;
+        --accent: #4d96ff;
+        --accent-soft: #17243a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .badge-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #3399ff 0%, #0d3da6 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(13, 61, 166, 0.28);
+      flex-shrink: 0;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      line-height: 1.25;
+    }
+    .tagline {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+    }
+    details {
+      border-top: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    details:last-of-type {
+      border-bottom: 1px solid var(--border);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    details p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+    a { color: var(--accent); }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="badge-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#FFFFFF" opacity="0.9">
+              <rect x="278" y="272" width="84" height="480" rx="42"/>
+              <rect x="406" y="272" width="84" height="480" rx="42"/>
+              <rect x="534" y="272" width="84" height="480" rx="42"/>
+              <rect x="662" y="272" width="84" height="480" rx="42"/>
+            </g>
+            <rect x="162" y="470" width="700" height="84" rx="42" fill="#FF9F0A" transform="rotate(-27 512 512)"/>
+          </svg>
+        </span>
+        <div>
+          <h1>My Simple Counter</h1>
+          <p class="tagline" id="tagline">Simple, offline tally &amp; countdown tracker for iPhone</p>
+        </div>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="btn-en" onclick="setLang('en')">English</button>
+        <button type="button" id="btn-it" onclick="setLang('it')">Italiano</button>
+      </div>
+    </header>
+
+    <!-- ENGLISH -->
+    <div id="content-en">
+      <section class="card">
+        <h2>About the App</h2>
+        <p>
+          My Simple Counter lets you track anything on your iPhone with ascending counters (count up from 0) and descending counters (count down from a custom initial value to 0). Every change is recorded in a timestamped step history, with confirmation prompts before resetting, stepping backward, or deleting a counter.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Frequently Asked Questions</h2>
+        <details>
+          <summary>What is the difference between Ascending and Descending counters?</summary>
+          <p>
+            An Ascending counter starts at 0 and increases by 1 with each tap. A Descending counter starts from an initial value you choose (at least 1) and counts down by 1 toward 0, showing your remaining count alongside the initial value.
+          </p>
+        </details>
+        <details>
+          <summary>Can I undo a tap or reset a counter?</summary>
+          <p>
+            Yes. In the counter detail view, the bottom bar includes a step-backward button and a reset button. Both ask for confirmation before changing the value, and every action is saved in the step history.
+          </p>
+        </details>
+        <details>
+          <summary>Where is my data stored?</summary>
+          <p>
+            All counters and step history are stored strictly on your device. No account is required, and no data is sent to external servers.
+          </p>
+        </details>
+        <details>
+          <summary>How can I sort my counters?</summary>
+          <p>
+            Tap the sort button in the top-right corner of the main list to sort by Title, Creation Date, or Modification Date in ascending or descending order.
+          </p>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>Contact Support</h2>
+        <p>
+          Need help, found a bug, or want to share feedback? Write to:
+          <a href="mailto:r.giugno.support@icloud.com">r.giugno.support@icloud.com</a>
+        </p>
+      </section>
+    </div>
+
+    <!-- ITALIANO -->
+    <div id="content-it" class="hidden" lang="it">
+      <section class="card">
+        <h2>Informazioni sull’app</h2>
+        <p>
+          My Simple Counter ti permette di tenere traccia di qualsiasi conteggio su iPhone con contatori ascendenti (che partono da 0 e aumentano) e contatori discendenti (che partono da un valore iniziale personalizzato fino a 0). Ogni operazione viene salvata nella cronologia degli step con data e ora, con finestre di conferma prima di tornare indietro, ripristinare o eliminare un contatore.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Domande frequenti</h2>
+        <details>
+          <summary>Qual è la differenza tra contatore Ascendente e Discendente?</summary>
+          <p>
+            Un contatore Ascendente parte da 0 e aumenta di 1 a ogni tocco. Un contatore Discendente parte da un valore iniziale scelto da te (minimo 1) e scala di 1 fino a 0, mostrando sia il valore attuale che il valore iniziale di riferimento.
+          </p>
+        </details>
+        <details>
+          <summary>Posso tornare indietro o ripristinare un contatore?</summary>
+          <p>
+            Sì. Nella schermata di dettaglio del contatore, la barra inferiore include i pulsanti per tornare indietro di uno step e per ripristinare il valore iniziale. Entrambi richiedono una conferma e ogni operazione viene registrata nella cronologia.
+          </p>
+        </details>
+        <details>
+          <summary>Dove vengono salvati i miei dati?</summary>
+          <p>
+            Tutti i contatori e la cronologia degli step sono salvati esclusivamente in locale sul tuo dispositivo. Non serve alcun account e nessun dato viene inviato a server esterni.
+          </p>
+        </details>
+        <details>
+          <summary>Come posso ordinare i contatori?</summary>
+          <p>
+            Tocca il pulsante di ordinamento in alto a destra nella schermata principale per ordinare per Titolo, Data di creazione o Data di modifica, in ordine crescente o decrescente.
+          </p>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>Contatta il supporto</h2>
+        <p>
+          Hai bisogno di aiuto, vuoi segnalare un problema o inviare un suggerimento? Scrivi a:
+          <a href="mailto:r.giugno.support@icloud.com">r.giugno.support@icloud.com</a>
+        </p>
+      </section>
+    </div>
+
+    <footer>
+      <a href="privacy.html" id="footer-link">Privacy Policy</a> &middot; &copy; 2026 Riccardo Giugno
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      var isIt = lang === 'it';
+      document.getElementById('content-en').classList.toggle('hidden', isIt);
+      document.getElementById('content-it').classList.toggle('hidden', !isIt);
+      document.getElementById('btn-en').classList.toggle('active', !isIt);
+      document.getElementById('btn-it').classList.toggle('active', isIt);
+      document.getElementById('tagline').textContent = isIt
+        ? 'Contatori ascendenti e discendenti semplici e offline per iPhone'
+        : 'Simple, offline tally & countdown tracker for iPhone';
+      document.getElementById('footer-link').textContent = isIt ? 'Informativa sulla Privacy' : 'Privacy Policy';
+      document.documentElement.lang = isIt ? 'it' : 'en';
+    }
+    (function () {
+      var pref = (navigator.language || 'en').toLowerCase();
+      setLang(pref.startsWith('it') ? 'it' : 'en');
+    })();
+  </script>
+</body>
+</html>
+</a>
+        </p>
+      </section>
+    </div>
+
+    <footer>
+      <a href="privacy.html" id="footer-link">Privacy Policy</a> &middot; &copy; 2026 Riccardo Giugno
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      var isIt = lang === 'it';
+      document.getElementById('content-en').classList.toggle('hidden', isIt);
+      document.getElementById('content-it').classList.toggle('hidden', !isIt);
+      document.getElementById('btn-en').classList.toggle('active', !isIt);
+      document.getElementById('btn-it').classList.toggle('active', isIt);
+      document.getElementById('tagline').textContent = isIt
+        ? 'Contatori ascendenti e discendenti semplici e offline per iPhone'
+        : 'Simple, offline tally & countdown tracker for iPhone';
+      document.getElementById('footer-link').textContent = isIt ? 'Informativa sulla Privacy' : 'Privacy Policy';
+      document.documentElement.lang = isIt ? 'it' : 'en';
+    }
+    (function () {
+      var pref = (navigator.language || 'en').toLowerCase();
+      setLang(pref.startsWith('it') ? 'it' : 'en');
+    })();
+  </script>
+</body>
+</html>
+">SUPPORT_EMAIL_PLACEHOLDER</a>
+        </p>
+      </section>
+    </div>
+
+    <footer>
+      <a href="privacy.html" id="footer-link">Privacy Policy</a> &middot; &copy; 2026 Riccardo Giugno
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      var isIt = lang === 'it';
+      document.getElementById('content-en').classList.toggle('hidden', isIt);
+      document.getElementById('content-it').classList.toggle('hidden', !isIt);
+      document.getElementById('btn-en').classList.toggle('active', !isIt);
+      document.getElementById('btn-it').classList.toggle('active', isIt);
+      document.getElementById('tagline').textContent = isIt
+        ? 'Contatori ascendenti e discendenti semplici e offline per iPhone'
+        : 'Simple, offline tally & countdown tracker for iPhone';
+      document.getElementById('footer-link').textContent = isIt ? 'Informativa sulla Privacy' : 'Privacy Policy';
+      document.documentElement.lang = isIt ? 'it' : 'en';
+    }
+    (function () {
+      var pref = (navigator.language || 'en').toLowerCase();
+      setLang(pref.startsWith('it') ? 'it' : 'en');
+    })();
+  </script>
+</body>
+</html>
